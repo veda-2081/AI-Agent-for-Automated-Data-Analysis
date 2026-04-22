@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent for Automated Data Analysis</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <!-- ✅ Debug -->
+    <script>
+        if (window.Plotly) {
+            console.log("✅ Plotly Loaded Successfully");
+        } else {
+            console.error("❌ Plotly NOT Loaded");
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="app">
+        <header class="header">
+            <h1 class="title">AI Agent for Automated Data Analysis</h1>
+        </header>
+
+        <section class="upload-section">
+            <div class="upload-card" id="uploadCard">
+                <h2>Upload Your Datasets</h2>
+                <p style="color: #94a3b8; margin-bottom: 32px;">
+                    CSV, Excel, JSON formats only
+                </p>
+
+                <input type="file" id="fileInput" multiple accept=".csv,.xlsx,.xls,.json" hidden>
+
+                <button class="btn-upload" id="uploadBtn">
+                    <span class="btn-text">📁 Choose Files</span>
+                    <span class="btn-loading hidden">
+                        <div class="mini-spinner"></div> Preparing...
+                    </span>
+                </button>
+
+                <div class="file-status" id="fileStatus"></div>
+                <button class="btn-primary hidden" id="analyzeBtn">🚀 Analyze</button>
+            </div>
+        </section>
+
+        <!-- ✅ Loading -->
+        <div id="loading" class="loading-overlay hidden">
+            <div style="text-align: center;">
+                <div class="spinner"></div>
+                <p>Analyzing your data...</p>
+            </div>
+        </div>
+
+        <!-- ❗ FIXED -->
+        <main id="results"></main>
+
+    </div>
+
+    <!-- ✅ Script -->
+    <script defer src="/static/script.js"></script>
+</body>
+</html>
